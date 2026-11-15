@@ -1,0 +1,1 @@
+{"version": 1, "watches": [{"name": "dashboard", "pointer": "/jobs/0/state", "array": "/jobs", "id_key": "id"}]}
