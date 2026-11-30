@@ -36,6 +36,14 @@ class LoadingCliTests(unittest.TestCase):
         self.assertEqual(self.load(b'"\\ud83d\\ude80"'),'🚀')
         self.assertEqual(self.load(b'"\\u0000"'),'\0')
 
+    def test_literal_exponent_bounds_before_decimal_conversion(self):
+        self.assertEqual(self.load(b'1E+999999999999999999'), Decimal('1E+999999999999999999'))
+        self.assertEqual(self.load(b'1e-999999999999999999'), Decimal('1e-999999999999999999'))
+        for data in (b'1E+1000000000000000000', b'1e-1000000000000000000',
+                     b'0e1000000000000000000', b'0e-1000000000000000000'):
+            with self.subTest(data=data), self.assertRaisesRegex(ValueError, 'JSON exponent'):
+                self.load(data)
+
     def test_resource_limits_and_regular_files(self):
         with patch('pointer_drift.loading.MAX_BYTES',2):
             self.assertEqual(self.load(b'{}'),{})

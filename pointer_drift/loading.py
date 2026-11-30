@@ -9,6 +9,7 @@ MAX_BYTES = 2 * 1024 * 1024
 MAX_NODES = 100_000
 MAX_DEPTH = 64
 MAX_STRING = 16_384
+MAX_DECIMAL_EXPONENT = 999_999_999_999_999_999
 
 
 def _pairs(pairs):
@@ -23,6 +24,10 @@ def _pairs(pairs):
 def _number(text, convert):
     if len(text) > 128:
         raise ValueError('JSON number exceeds 128 characters')
+    # Enforce the literal bound before Decimal can normalize or clamp it.
+    _, marker, exponent = text.lower().partition('e')
+    if marker and abs(int(exponent)) > MAX_DECIMAL_EXPONENT:
+        raise ValueError('JSON exponent exceeds supported bounds')
     try:
         return convert(text)
     except InvalidOperation:

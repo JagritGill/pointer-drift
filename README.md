@@ -130,8 +130,9 @@ Results retain input watch order. There is no apply mode or gate override.
 
 Each snapshot/plan must be a trusted, stable local regular UTF-8 JSON file, at most
 2 MiB, 100,000 values/keys and 64 nesting levels (root depth 0). Strings are limited
-to 16,384 characters; number literals to 128 characters within Decimal's supported
-exponent range. Anchored arrays are limited to 10,000 records. Duplicate object
+to 16,384 characters; number literals to 128 characters. Written exponents must be within
+±999,999,999,999,999,999, and the value must be representable as a finite Decimal.
+Anchored arrays are limited to 10,000 records. Duplicate object
 members, BOM, nonfinite constants, invalid UTF-8 and unpaired surrogates are rejected.
 These are deliberate supported-input limits, not a complete implementation of
 every possible JSON document. Files are read into bounded buffers, not streamed.
